@@ -1,0 +1,41 @@
+=== Ledgerwall on Arc Testnet — live run #2 (2026-12-10 23:12 KST) ===
+
+chain            5042002 (Arc Testnet)  block 76608061
+vault            0x4e5747f04FF4236E6756B3FD08825D2505252Fb9
+usdc             0x3600000000000000000000000000000000000000  (native gas asset, 6dp)
+owner            0xF44dB9e6546B7C124D956906EA2ab40539b4cC99
+payer balance    4.800000 USDC
+agent balance    0.481813 USDC (gas only)
+merchant balance 1.200000 USDC
+receipts         3
+canPay(0.4)      allowed=False reason='policy inactive' remainingToday=0.000000 USDC
+
+=== Ledgerwall on Arc Testnet — live run ===
+block 76608063 · agent pays gas in USDC · vault holds nothing
+
+[owner]    policy: per-payment 1.000000 USDC · daily 2.500000 USDC · no expiry   tx ac8f65f24b09df5c1055692fe1e5e6906bcc44c861118571fd52586291173244
+[owner]    allowlist: merchant 0x004aB57b91C3968f466052Ed728f11D38259784F                     tx 1d7ba39b301df7e92845c2d75befea39835c41affc4860f2ce5afec1a1e98b9d
+
+[agent]    payer signed EIP-3009 for 0.400000 USDC (nonce 0xe6c18891d3…); agent submits it
+[agent]    PAID     tx 9a6efe5fefd19248dd8b0723facf83b3c069cd717c0e61946afc6e8a7cb937bf
+[agent]    merchant 1.200000 USDC -> 1.600000 USDC
+[agent]    payer    4.800000 USDC -> 4.400000 USDC
+
+[agent]    tries 1.50 USDC against a 1.00 per-payment cap (signature is valid)
+[agent]    REVERTED  over per-payment cap: PerPaymentCapExceeded
+[agent]    merchant still 1.600000 USDC
+
+[agent]    tries a non-allowlisted merchant 0x7d6be623…
+[agent]    REVERTED  merchant not allowlisted: MerchantNotAllowed
+
+[agent]    replays the first authorization (same nonce)
+[agent]    REVERTED  nonce replay: NonceAlreadyUsed
+
+[owner]    revoke(agent)   tx 8d15e75d89d1c3786dd026a92421fed8dcab46c4afe286a5ac1552bcc7119900
+[agent]    REVERTED  after revoke: NotActive
+
+[ledger]   1 new receipt(s) on chain
+           #3 agent=0xb72023d7… payer=0x8eFF37Aa… merchant=0x004aB57b… 0.400000 USDC
+[ledger]   merchant received 0.400000 USDC in 1 payment(s)
+
+All expectations held on the live chain.
